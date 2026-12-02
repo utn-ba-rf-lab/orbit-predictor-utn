@@ -131,27 +131,6 @@ async def pass_worker_async(p, track):
         logger.error(f"    STDERR:\n{stderr.decode('UTF-8')}")
     logger.info("-" * 50)
 
-def pass_worker(name:str, aos:dt.datetime, los:dt.datetime, cmd_line:str) -> subprocess.CompletedProcess:
-    sleep_t = aos.astimezone(tz=dt.timezone.utc) - dt.datetime.now(dt.timezone.utc) - LAUNCH_BEFORE_SECS
-    sleep_t = max(0, sleep_t.total_seconds())
-    # cambiar el retraso
-    time.sleep(sleep_t)
-
-    logger.info(f"[+] Ejecutando script para satélite {name}")
-    logger.info(f"    Comando: {cmd_line}")
-    logger.info(f"    Fecha de arribo: {aos}")
-    logger.info(f"    Fecha de finalización: {los}")
-    
-    resultado = subprocess.run(args=[cmd_line, name, aos, los])
-    
-    logger.info(f"[+] Script finalizado ({name}) código={resultado.returncode}")
-    if resultado.stdout:
-        logger.info(f"    STDOUT:\n{resultado.stdout}")
-    if resultado.stderr:
-        logger.error(f"    STDERR:\n{resultado.stderr}")
-
-    return resultado
-
 async def main() -> None:
     logger.info(f"[*] Inicializando componentes del orbit-predictor.")
     # Carga el SatLoader del paquete.
